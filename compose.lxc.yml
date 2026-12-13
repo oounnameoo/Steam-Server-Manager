@@ -1,0 +1,12 @@
+# Optional Compose override for nested Linux LXC / Proxmox (lxcfs) hosts so
+# the panel reports the container's allocated RAM instead of the hypervisor's.
+#
+# Usage:
+#   docker compose -f docker-compose.yml -f compose.lxc.yml up -d --build
+services:
+  ssm:
+    volumes:
+      - /proc/meminfo:/host/proc/meminfo:ro
+      # lxcfs reports usage for the reader's cgroup only; the LXC's cgroup has
+      # the real memory usage, so free RAM is computed from it.
+      - /sys/fs/cgroup:/host/sys/fs/cgroup:ro

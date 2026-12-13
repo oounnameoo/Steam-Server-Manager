@@ -1,0 +1,33 @@
+services:
+  ssm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ssm
+    restart: unless-stopped
+    ports:
+      - "${SSM_PANEL_PORT:-8443}:8443"
+    volumes:
+      - ssm-data:/var/lib/ssm
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      SSM_ADDR: ":8443"
+      SSM_DATA_DIR: /var/lib/ssm
+      SSM_BACKUP_DIR: /var/lib/ssm/backups
+      SSM_DB_PATH: /var/lib/ssm/ssm.db
+      SSM_DOCKER_HOST: "unix:///var/run/docker.sock"
+      SSM_HOST_DATA_DIR: "${SSM_HOST_DATA_DIR:-}"
+      SSM_STEAMCMD_IMAGE: "${SSM_STEAMCMD_IMAGE:-cm2network/steamcmd:latest}"
+      SSM_HTTP_ONLY: "${SSM_HTTP_ONLY:-false}"
+      SSM_TLS_REDIRECT: "${SSM_TLS_REDIRECT:-true}"
+      SSM_TLS_CERT: "${SSM_TLS_CERT:-}"
+      SSM_TLS_KEY: "${SSM_TLS_KEY:-}"
+      SSM_TLS_SANS: "${SSM_TLS_SANS:-}"
+      SSM_LINK_DIR: "${SSM_LINK_DIR:-}"
+      SSM_LINK_PEER_NAME: "${SSM_LINK_PEER_NAME:-Minecraft Server Manager}"
+      SSM_LINK_PEER_URL: "${SSM_LINK_PEER_URL:-}"
+      SSM_LINK_PEER_PORT: "${SSM_LINK_PEER_PORT:-8080}"
+      SSM_LINK_SECRET: "${SSM_LINK_SECRET:-}"
+
+volumes:
+  ssm-data:

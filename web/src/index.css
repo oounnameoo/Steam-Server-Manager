@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-subtle: #e9eef5;
+  --border: #d6dfe9;
+  --ink: #111827;
+  --ink-muted: #4b5563;
+  --accent: #1b5e91;
+  --accent-hover: #144a73;
+  --accent-soft: #e3f0fa;
+  --accent-ink: #ffffff;
+  --ok: #166534;
+  --ok-soft: #dcf2e3;
+  --warn: #92400e;
+  --warn-soft: #fbedd5;
+  --danger: #b91c1c;
+  --danger-hover: #991b1b;
+  --danger-soft: #fbe3e3;
+  --danger-ink: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-subtle: #1f2937;
+  --border: #2a3648;
+  --ink: #f1f5f9;
+  --ink-muted: #94a3b8;
+  --accent: #4ea3e3;
+  --accent-hover: #6cb4ea;
+  --accent-soft: rgba(78, 163, 227, 0.14);
+  /* Light accents need dark text: white on #4ea3e3 is only 2.7:1. */
+  --accent-ink: #0b2238;
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.13);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --danger: #f87171;
+  --danger-hover: #fca5a5;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --danger-ink: #3b0d0d;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* One visible focus ring for every keyboard-reachable control. */
+:where(a, button, [role='tab'], [tabindex], summary, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .ssm-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+  }
+
+  .ssm-input {
+    width: 100%;
+    background-color: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+  }
+
+  .ssm-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .ssm-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 120ms ease, opacity 120ms ease;
+  }
+
+  .ssm-btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+  }
+
+  .ssm-btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .ssm-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--surface);
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: background-color 120ms ease, opacity 120ms ease;
+  }
+
+  .ssm-btn-secondary:hover:not(:disabled) {
+    background-color: var(--surface-subtle);
+  }
+
+  .ssm-btn-secondary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .ssm-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--danger);
+    color: var(--danger-ink);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 120ms ease, opacity 120ms ease;
+  }
+
+  .ssm-btn-danger:hover:not(:disabled) {
+    background-color: var(--danger-hover);
+  }
+
+  .ssm-btn-danger:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  :is(.ssm-btn-primary, .ssm-btn-secondary, .ssm-btn-danger):active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  /* A card that opens something: the border answers the pointer. */
+  .ssm-card-interactive {
+    transition: border-color 120ms ease;
+  }
+
+  .ssm-card-interactive:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  }
+
+  .ssm-nav-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .ssm-nav-item:hover {
+    background-color: var(--surface-subtle);
+  }
+
+  .ssm-nav-item[data-active] {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .ssm-metric {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /* Status pill: tinted surface + matching ink, always paired with a text label. */
+  .ssm-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    white-space: nowrap;
+    background-color: var(--surface-subtle);
+    color: var(--ink-muted);
+  }
+
+  .ssm-status::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: currentColor;
+  }
+
+  .ssm-status[data-state='running'] {
+    background-color: var(--ok-soft);
+    color: var(--ok);
+  }
+
+  .ssm-status[data-state='busy'] {
+    background-color: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  .ssm-status[data-state='busy']::before {
+    animation: ssm-pulse 1.4s ease-in-out infinite;
+  }
+
+  .ssm-status[data-state='failed'] {
+    background-color: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  /* Thin capacity meter under a metric. */
+  .ssm-meter {
+    height: 0.375rem;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 9999px;
+    background-color: var(--surface-subtle);
+  }
+
+  .ssm-meter > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--accent);
+    transition: width 300ms ease;
+  }
+
+  .ssm-meter[data-level='high'] > span {
+    background-color: var(--warn);
+  }
+
+  .ssm-meter[data-level='critical'] > span {
+    background-color: var(--danger);
+  }
+
+  .ssm-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+    background-color: var(--danger-soft);
+    color: var(--danger);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+}
+
+@keyframes ssm-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}

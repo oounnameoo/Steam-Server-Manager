@@ -1,0 +1,18 @@
+# Optional Compose override to link accounts & SSO between SSM and MCM on the same host.
+#
+# First time setup:
+#   docker volume create panel-link
+#
+# Usage:
+#   docker compose -f docker-compose.yml -f compose.link.yml up -d --build
+services:
+  ssm:
+    volumes:
+      - panel-link:/var/lib/panel-link
+    environment:
+      SSM_LINK_DIR: /var/lib/panel-link
+      SSM_LINK_PEER_PORT: "${MCM_PANEL_PORT:-8080}"
+
+volumes:
+  panel-link:
+    external: true

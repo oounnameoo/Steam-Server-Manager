@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/ssm-server",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
