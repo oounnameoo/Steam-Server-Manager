@@ -8,6 +8,7 @@ import {
   FolderOpen,
   Play,
   Puzzle,
+  RotateCcw,
   RotateCw,
   Settings,
   Skull,
@@ -26,6 +27,7 @@ import { MetricsTab } from '../components/MetricsTab';
 import { ModsTab } from '../components/ModsTab';
 import { PlayersTab } from '../components/PlayersTab';
 import { ProgressBanner } from '../components/ProgressBanner';
+import { ResetWorldModal, supportsWorldReset } from '../components/ResetWorldModal';
 import { ServerLogo } from '../components/ServerLogo';
 import { SettingsTab } from '../components/SettingsTab';
 import { StatusPill } from '../components/StatusPill';
@@ -47,6 +49,8 @@ export function ServerDetailPage({
   const [tab, setTab] = useState<Tab>('console');
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [uploadingLogo, setUploadingLogo] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const loadServer = useCallback(async () => {
@@ -230,8 +234,42 @@ export function ServerDetailPage({
             <DownloadCloud className="h-4 w-4" />
             {server.installed ? 'Pull Steam Update' : 'Install Game Files'}
           </button>
+
+          {server.installed && supportsWorldReset(server.template_id) && (
+            <button
+              type="button"
+              className="ssm-btn-secondary"
+              disabled={busyAction !== null || taskActive}
+              title="Reset world save without recreating server or losing mods/config"
+              onClick={() => {
+                setNotice(null);
+                setError(null);
+                setResetOpen(true);
+              }}
+            >
+              <RotateCcw className="h-4 w-4" />
+              Reset World
+            </button>
+          )}
         </div>
       </div>
+
+      {notice && (
+        <div
+          className="ssm-card px-4 py-3 text-sm font-medium flex items-center justify-between gap-3"
+          style={{ color: 'var(--ok)', borderColor: 'var(--ok)' }}
+        >
+          <span>{notice}</span>
+          <button
+            type="button"
+            className="text-xs underline cursor-pointer"
+            style={{ color: 'var(--ink-muted)' }}
+            onClick={() => setNotice(null)}
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {progress && (progress.active || progress.stage === 'failed' || progress.stage === 'completed') && (
         <ProgressBanner progress={progress} />
@@ -354,9 +392,30 @@ export function ServerDetailPage({
       {tab === 'files' && <FilesTab server={server} />}
       {tab === 'backups' && <BackupsTab server={server} taskActive={taskActive} />}
       {tab === 'settings' && (
-        <SettingsTab server={server} onSaved={(u) => setServer(u)} onDeleted={onBack} />
+        <SettingsTab
+          server={server}
+          onSaved={(u) => setServer(u)}
+          onDeleted={onBack}
+          onRequestResetWorld={() => {
+            setNotice(null);
+            setError(null);
+            setResetOpen(true);
+          }}
+        />
       )}
       </div>
+
+      {resetOpen && (
+        <ResetWorldModal
+          server={server}
+          onClose={() => setResetOpen(false)}
+          onResetComplete={(res) => {
+            setResetOpen(false);
+            setNotice(res.message);
+            void loadServer();
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -3,15 +3,18 @@ import { useRef, useState, type FormEvent } from 'react';
 import { api, ApiError } from '../api/client';
 import type { GameServer, PortMapping } from '../api/types';
 import { ServerLogo } from './ServerLogo';
+import { supportsWorldReset } from './ResetWorldModal';
 
 export function SettingsTab({
   server,
   onSaved,
   onDeleted,
+  onRequestResetWorld,
 }: {
   server: GameServer;
   onSaved: (updated: GameServer) => void;
   onDeleted: () => void;
+  onRequestResetWorld?: () => void;
 }) {
   const [name, setName] = useState(server.name);
   const [steamAppId, setSteamAppId] = useState(server.steam_app_id);
@@ -392,6 +395,29 @@ export function SettingsTab({
           </div>
         ))}
       </div>
+
+      {server.installed && supportsWorldReset(server.template_id) && onRequestResetWorld && (
+        <div className="ssm-card p-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <RotateCcw className="h-4 w-4" style={{ color: 'var(--danger)' }} />
+              <h3 className="font-semibold text-base">World Reset</h3>
+            </div>
+            <p className="text-xs mt-1" style={{ color: 'var(--ink-muted)' }}>
+              Start a fresh map without recreating this server. Keeps your installed mods, config files, and optional
+              player accounts/characters, with an automatic pre-reset backup.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="ssm-btn-danger text-xs shrink-0"
+            disabled={busy}
+            onClick={onRequestResetWorld}
+          >
+            <RotateCcw className="h-3.5 w-3.5" /> Reset World
+          </button>
+        </div>
+      )}
 
       {saved && (
         <p className="text-sm font-medium" style={{ color: 'var(--ok)' }}>

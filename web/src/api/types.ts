@@ -175,6 +175,26 @@ export interface BackupRecord {
   created_at: string;
 }
 
+export interface ResetWorldRequest {
+  keep_players: boolean;
+  keep_accounts: boolean;
+  backup_before_reset: boolean;
+  bump_reset_id: boolean;
+  restart_after: boolean;
+}
+
+export interface ResetWorldResponse {
+  ok: boolean;
+  backup_id: string | null;
+  backup_name: string | null;
+  removed_entries: number;
+  new_reset_id: string | null;
+  kept_players: boolean;
+  kept_accounts: boolean;
+  restarted: boolean;
+  message: string;
+}
+
 export interface ServerMod {
   id: string;
   server_id: string;

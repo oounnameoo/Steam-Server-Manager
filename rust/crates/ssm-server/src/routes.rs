@@ -1,4 +1,4 @@
-use crate::{assets, auth, backups, files, game_config, metrics, mods, players, servers, steam_catalog};
+use crate::{assets, auth, backups, files, game_config, metrics, mods, players, servers, steam_catalog, world_reset};
 use axum::{
     Router,
     extract::DefaultBodyLimit,
@@ -71,6 +71,7 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/servers/{id}/stop", post(servers::handle_stop_server))
         .route("/api/servers/{id}/kill", post(servers::handle_kill_server))
         .route("/api/servers/{id}/restart", post(servers::handle_restart_server))
+        .route("/api/servers/{id}/world/reset", post(world_reset::handle_reset_world))
         .route("/api/servers/{id}/stats", get(servers::handle_server_stats))
         .route("/api/servers/{id}/metrics", get(metrics::handle_get_metrics))
         .route(

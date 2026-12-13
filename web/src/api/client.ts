@@ -11,6 +11,8 @@ import type {
   PanelLinkStatus,
   PlayersResponse,
   PortMapping,
+  ResetWorldRequest,
+  ResetWorldResponse,
   SavedPlayer,
   ServerMetricsResponse,
   ServerMod,
@@ -199,6 +201,11 @@ export const api = {
     request<GameServer>(`/api/servers/${encodeURIComponent(id)}/kill`, { method: 'POST' }),
   restartServer: (id: string) =>
     request<GameServer>(`/api/servers/${encodeURIComponent(id)}/restart`, { method: 'POST' }),
+  resetWorld: (id: string, input: ResetWorldRequest) =>
+    request<ResetWorldResponse>(`/api/servers/${encodeURIComponent(id)}/world/reset`, {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
 
   serverStats: (id: string) => request<ContainerStats>(`/api/servers/${encodeURIComponent(id)}/stats`),
   serverMetrics: (id: string, range: MetricsRange = '1h') =>

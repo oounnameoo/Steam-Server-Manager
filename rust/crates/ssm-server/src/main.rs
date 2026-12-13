@@ -19,6 +19,7 @@ mod servers;
 mod steam_catalog;
 mod templates;
 mod tls;
+mod world_reset;
 
 use anyhow::Result;
 use config::Config;
